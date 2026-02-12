@@ -1,0 +1,60 @@
+@page
+@model burger_market.Pages.CommandeModel
+@{
+    ViewData["Title"] = "Commande";
+}
+
+<html>
+<head>
+    <title>Commande</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body>
+    <a asp-page="Index" class="logo-lien"><img src="~/image/Burger1.png" class="logo" /></a>
+
+    <h1>Passer une commande</h1>
+
+    @if (Model.CommandeEnvoyee)
+    {
+        <p class="veggie" style="display:block; width:max-content; margin-top:20px;">Merci @Model.Prenom, votre commande est bien enregistrée ✅</p>
+    }
+
+    <form method="post" class="item" style="margin-left:20px; max-width:500px;">
+        <div style="margin-bottom:12px;">
+            <label for="Prenom" class="item-nom">Prénom</label><br />
+            <input id="Prenom" asp-for="Prenom" style="width:100%; padding:8px;" />
+            <span asp-validation-for="Prenom" style="color:#ffbd59;"></span>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label for="Telephone" class="item-nom">Téléphone</label><br />
+            <input id="Telephone" asp-for="Telephone" style="width:100%; padding:8px;" />
+            <span asp-validation-for="Telephone" style="color:#ffbd59;"></span>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label for="BurgerChoisi" class="item-nom">Burger choisi</label><br />
+            <select id="BurgerChoisi" asp-for="BurgerChoisi" style="width:100%; padding:8px;">
+                <option value="">-- Choisir un burger --</option>
+                @foreach (var burger in Model.Burgers)
+                {
+                    <option value="@burger">@burger</option>
+                }
+            </select>
+            <span asp-validation-for="BurgerChoisi" style="color:#ffbd59;"></span>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label for="AdresseLivraison" class="item-nom">Adresse de livraison</label><br />
+            <textarea id="AdresseLivraison" asp-for="AdresseLivraison" rows="4" style="width:100%; padding:8px;"></textarea>
+            <span asp-validation-for="AdresseLivraison" style="color:#ffbd59;"></span>
+        </div>
+
+        <button class="menu-lien" type="submit" style="border:none; cursor:pointer;">Commander</button>
+    </form>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
+</html>
